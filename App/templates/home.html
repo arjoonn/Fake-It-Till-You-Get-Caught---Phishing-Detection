@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake It Till You Get Caugt</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styleshome.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo"> Fake It Till You Get Caught</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showHome()" class="active" id="home-link">Home</a></li>
+                <li><a href="#" onclick="showAbout()" id="about-link">About</a></li>
+                <li><a href="{{url_for('detect')}}">Detector</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section class="hero" id="home-section">
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Protect Your Digital Journey</h1>
+                <p>Advanced ML-powered website security detection that keeps you safe from malicious sites</p>
+                <a href="{{url_for('detect')}}" class="cta-button" >Check Website Security</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section (Home) -->
+    <section class="features" id="features-section">
+        <div class="container">
+            <h2>Why Choose <b>Fake It Till You Get Caught</b>?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Detection</h3>
+                    <p>Our advanced machine learning algorithms analyze thousands of website parameters to detect threats with unprecedented accuracy.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Get instant security assessments in seconds. No waiting, no delays - just immediate protection insights.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Comprehensive Analysis</h3>
+                    <p>We check for malware, phishing attempts, suspicious redirects, and other security vulnerabilities in real-time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Us,</h2>
+                    <p><b>Fake It Till Get Caught</b> was born from the need to make the internet a safer place for everyone. With cyber threats evolving daily, traditional security measures often fall short.</p>
+                    <p>Our cutting-edge machine learning platform analyzes websites in real-time, using advanced algorithms trained on millions of data points to identify potential security threats before they can harm you.</p>
+                    <p>We believe that cybersecurity should be accessible, fast, and reliable. That's why we've built a solution that combines the power of artificial intelligence with an intuitive user experience.</p>
+                    
+                    <div class="tech-stack">
+                        <span class="tech-tag">Machine Learning</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">TensorFlow</span>
+                        <span class="tech-tag">Real-time Analysis</span>
+                        <span class="tech-tag">Web Security</span>
+                    </div>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">99.8%</div>
+                        <p>Detection Accuracy</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">&lt;10s</div>
+                        <p>Average Scan Time</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1M+</div>
+                        <p>Websites Analyzed</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <p>Protection Coverage</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Fake It Till You Get Caught. Making the web safer, one click at a time.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showHome() {
+            document.getElementById('home-section').style.display = 'flex';
+            document.getElementById('features-section').style.display = 'block';
+            document.getElementById('about-section').classList.remove('active');
+            
+            document.getElementById('home-link').classList.add('active');
+            document.getElementById('about-link').classList.remove('active');
+        }
+
+        function showAbout() {
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('features-section').style.display = 'none';
+            document.getElementById('about-section').classList.add('active');
+            
+            document.getElementById('about-link').classList.add('active');
+            document.getElementById('home-link').classList.remove('active');
+        }
+
+        // Smooth scrolling for navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add scroll effect to navbar
+            window.addEventListener('scroll', function() {
+                const nav = document.querySelector('nav');
+                if (window.scrollY > 50) {
+                    nav.style.background = 'rgba(15, 32, 39, 0.98)';
+                } else {
+                    nav.style.background = 'rgba(15, 32, 39, 0.95)';
+                }
+            });
+
+            // Animate feature cards on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.feature-card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
