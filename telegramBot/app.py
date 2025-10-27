@@ -107,7 +107,7 @@ async def detect_url_message(update: Update, context: ContextTypes.DEFAULT_TYPE)
         await update.message.reply_text(f"❌ Error checking URL: {e}")
 
 # Start the bot
-app = ApplicationBuilder().token("7337625870:AAEqPK2Ulja1SoeTYl6fSbXRdHQGmk6zTS8").build()
+app = ApplicationBuilder().token("replace_with_your_token").build()
 app.add_handler(CommandHandler("start", start))
 app.add_handler(CommandHandler("check", check_url))
 app.add_handler(MessageHandler(filters.TEXT & (~filters.COMMAND), detect_url_message))
